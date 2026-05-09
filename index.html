@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>متجر مريم</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#1a1a1a;direction:rtl;-webkit-tap-highlight-color:transparent}
+#root{max-width:430px;height:100vh;margin:0 auto;background:#f5f5f5;display:flex;flex-direction:column;overflow:hidden}
+#splash{max-width:430px;height:100vh;margin:0 auto;background:linear-gradient(160deg,#1e3d1a,#2d5a27,#3d7a35);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700;flex-direction:column;gap:14px}
+#splash .sp-ico{font-size:52px}
+.page{flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden;animation:fi .2s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px}
+.scroll::-webkit-scrollbar{display:none}
+.hdr{background:#2d5a27;color:#fff;padding:16px 16px 13px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.hdr h1{font-size:17px;font-weight:700}
+.hbtn{background:rgba(255,255,255,.18);border:none;color:#fff;min-width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 8px;font-family:inherit;font-weight:700;white-space:nowrap}
+.hbtn:active{background:rgba(255,255,255,.3)}
+.hsp{width:34px;flex-shrink:0}
+.home-wrap{flex:1;background:linear-gradient(160deg,#1e3d1a 0%,#2d5a27 45%,#3d7a35 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 28px;overflow-y:auto}
+.home-logo{width:88px;height:88px;background:rgba(255,255,255,.12);border:2.5px solid rgba(255,255,255,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:16px}
+.home-title{color:#fff;font-size:25px;font-weight:800;margin-bottom:5px;text-align:center}
+.home-sub{color:rgba(255,255,255,.6);font-size:13px;margin-bottom:40px;text-align:center}
+.hcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:5px;width:100%;margin-bottom:11px}
+.hbig{width:100%;padding:15px 20px;border-radius:14px;border:none;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;font-family:inherit;transition:transform .12s}
+.hbig:active{transform:scale(.97)}
+.hm{background:#fff;color:#2d5a27}
+.hb{background:rgba(255,255,255,.15);color:#fff}
+.lwrap{flex:1;display:flex;flex-direction:column;background:#f0ede8;overflow:hidden}
+.lhero{background:#2d5a27;padding:42px 24px 42px;text-align:center;color:#fff;flex-shrink:0}
+.lhero .emo{font-size:42px;margin-bottom:9px}
+.lhero h2{font-size:20px;font-weight:700;margin-bottom:4px}
+.lhero p{font-size:13px;opacity:.72}
+.lcard{background:#fff;margin:-20px 15px 0;border-radius:20px;padding:24px 20px;box-shadow:0 6px 28px rgba(0,0,0,.12);overflow-y:auto;flex:1}
+.lcard::-webkit-scrollbar{display:none}
+.fg{margin-bottom:15px}
+.fg label{display:block;font-size:11px;font-weight:800;color:#777;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+.fg input{width:100%;padding:12px 13px;border:1.5px solid #e0d9d0;border-radius:10px;font-size:15px;font-family:inherit;background:#faf8f5;transition:border-color .2s;text-align:right;direction:rtl}
+.fg input:focus{outline:none;border-color:#2d5a27;background:#fff}
+.pbtn{width:100%;padding:14px;background:#2d5a27;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:5px}
+.pbtn:active{opacity:.85}
+.pbtn:disabled{background:#aaa;cursor:not-allowed}
+.trow{text-align:center;margin-top:13px;font-size:14px;color:#999}
+.trow span{color:#2d5a27;font-weight:700;cursor:pointer}
+.emsg{background:#fff0f0;color:#c0392b;padding:9px 12px;border-radius:9px;font-size:13px;margin-bottom:13px;text-align:center;border:1px solid #ffd5d5}
+.blink{text-align:center;margin-top:13px;background:none;border:none;color:#ccc;font-size:13px;cursor:pointer;font-family:inherit;display:block;width:100%}
+.stitle{font-size:12px;font-weight:800;color:#2d5a27;margin-bottom:11px;padding-bottom:6px;border-bottom:2px solid #d4edda;text-transform:uppercase;letter-spacing:.6px}
+.aform{background:#f0faf0;border:1.5px solid #c3e6cb;border-radius:15px;padding:15px;margin-bottom:16px}
+.ninp{-moz-appearance:textfield}
+.ninp::-webkit-inner-spin-button,.ninp::-webkit-outer-spin-button{-webkit-appearance:none}
+.uzn{width:100%;padding:11px;border:2px dashed #93c9a0;border-radius:10px;background:#fff;color:#2d5a27;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:9px}
+.uzn:active{background:#e8f5e9}
+.iprev{width:100%;height:105px;object-fit:cover;border-radius:9px;margin-bottom:9px}
+.abtn{width:100%;padding:12px;background:#2d5a27;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.abtn:disabled{background:#aaa;cursor:not-allowed}
+.pitem{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #eee;border-radius:13px;padding:10px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.pimg{width:56px;height:56px;border-radius:9px;object-fit:cover;flex-shrink:0}
+.piph{width:56px;height:56px;border-radius:9px;background:#f0f0f0;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px}
+.pinfo{flex:1;min-width:0}
+.pname{font-size:15px;font-weight:700;color:#1a1a1a;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pprice{font-size:14px;color:#2d5a27;font-weight:700}
+.dbtn{background:#fff0f0;color:#e74c3c;border:none;width:32px;height:32px;border-radius:50%;font-size:14px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.bnav{display:flex;border-top:1px solid #e5ddd5;background:#fff;flex-shrink:0}
+.nbt{flex:1;padding:10px 5px 9px;border:none;background:#fff;color:#bbb;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px}
+.ico{font-size:19px}
+.nbt.on{color:#2d5a27}
+.rday{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.rday:active{background:#f8fdf6}
+.rddate{font-size:14px;font-weight:700;color:#1a1a1a;flex:1}
+.rdst{text-align:left;margin-left:8px}
+.rdpaid{font-size:13px;color:#27ae60;font-weight:700}
+.rddebt{font-size:12px;color:#e67e22;font-weight:600}
+.chev{color:#ccc;font-size:20px;flex-shrink:0}
+.urow{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.urname{flex:1;font-size:15px;font-weight:700;color:#1a1a1a}
+.urst{text-align:left}
+.urtotal{font-size:13px;color:#27ae60;font-weight:700}
+.urdebt{font-size:12px;color:#e67e22;font-weight:600}
+.drow{background:#fff;border:1px solid #eee;border-radius:12px;padding:11px 12px;margin-bottom:8px;display:flex;align-items:center;gap:7px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.dname{flex:1;min-width:0}
+.duname{font-size:15px;font-weight:700;color:#1a1a1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcur{font-size:12px;color:#e67e22;font-weight:600}
+.dinp{width:86px;padding:8px 9px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;text-align:center;font-family:inherit;flex-shrink:0}
+.dinp:focus{outline:none;border-color:#2d5a27}
+.sbtn{padding:8px 11px;background:#2d5a27;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;flex-shrink:0;white-space:nowrap}
+.sitem{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #eee;border-radius:13px;padding:10px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.cwrap{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.cbtn{width:30px;height:30px;border-radius:50%;border:none;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cbtn:active{opacity:.7}
+.cp{background:#2d5a27;color:#fff}
+.cm{background:#efefef;color:#333}
+.cnum{font-size:16px;font-weight:800;min-width:20px;text-align:center;color:#1a1a1a}
+.sbar{background:#2d5a27;color:#fff;padding:11px 14px;flex-shrink:0}
+.srow{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.slbl{font-size:13px;opacity:.8}
+.samt{font-size:20px;font-weight:800}
+.ckbtn{width:100%;padding:12px;background:#fff;color:#2d5a27;border:none;border-radius:11px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.orrow{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.orrow:active{background:#f8fdf6}
+.onum{font-size:15px;font-weight:700;color:#1a1a1a;flex:1}
+.oamt{font-size:14px;color:#2d5a27;font-weight:700;margin-left:8px}
+.odrow{background:#fff;border:1px solid #eee;border-radius:12px;padding:10px;margin-bottom:8px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.odcalc{font-size:12px;color:#999;margin-top:2px}
+.odtot{font-size:14px;font-weight:800;color:#2d5a27;margin-right:auto;flex-shrink:0}
+.odfoot{background:#e8f5e9;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.pycard{background:#fff;border-radius:16px;margin:13px 13px 0;padding:16px 16px 5px;box-shadow:0 3px 14px rgba(0,0,0,.07)}
+.pyrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f3f3f3}
+.pyrow:last-child{border-bottom:none}
+.pylbl{font-size:14px;color:#777}
+.pyval{font-size:15px;font-weight:700;color:#1a1a1a}
+.pytbox{background:#e8f5e9;border-radius:12px;padding:12px 16px;margin:12px 13px;display:flex;justify-content:space-between;align-items:center}
+.pytlbl{font-size:15px;font-weight:700;color:#2d5a27}
+.pytval{font-size:22px;font-weight:900;color:#2d5a27}
+.pybtn{width:calc(100% - 26px);margin:0 13px 18px;padding:15px;background:#2d5a27;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit}
+.pybtn:disabled{background:#aaa;cursor:not-allowed}
+.loading{display:flex;align-items:center;justify-content:center;padding:40px;color:#aaa;font-size:15px}
+.empty{text-align:center;padding:38px 18px;color:#ccc}
+.eico{font-size:46px;margin-bottom:9px}
+.empty p{font-size:14px}
+.donewrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f8fdf6;text-align:center;padding:36px 26px}
+.donico{font-size:68px;margin-bottom:14px}
+.donewrap h2{color:#2d5a27;font-size:21px;font-weight:800;margin-bottom:7px}
+.donewrap p{color:#aaa;font-size:14px;margin-bottom:26px}
+</style>
+</head>
+<body>
+
+<!-- Splash while scripts load -->
+<div id="splash">
+  <div class="sp-ico">🛍️</div>
+  <div>جاري التحميل...</div>
+</div>
+<div id="root" style="display:none"></div>
+
+<!-- 1. React -->
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<!-- 2. Firebase compat (must load in order) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<!-- 3. Init Firebase AFTER scripts loaded -->
+<script>
+var db, FS;
+try {
+  firebase.initializeApp({
+    apiKey:"AIzaSyBE-l9WEdvbC27brOiejsP5RoGNtqDynDI",
+    authDomain:"maryamshop-83e8f.firebaseapp.com",
+    projectId:"maryamshop-83e8f",
+    storageBucket:"maryamshop-83e8f.firebasestorage.app",
+    messagingSenderId:"32291745434",
+    appId:"1:32291745434:web:ef423e56551ca6ed0ef923"
+  });
+  db = firebase.firestore();
+  FS = firebase.firestore.FieldValue;
+  console.log("Firebase OK");
+} catch(e) {
+  console.error("Firebase init error:", e);
+}
+</script>
+
+<!-- 4. React App -->
+<script type="text/babel">
+const {useState, useEffect, useRef} = React;
+
+const MU='MARYAMALSAEED', MP='17701740', CLD='drgb0nwyf', PRE='kodular';
+
+function dkey(ts){
+  try{const d=ts&&ts.toDate?ts.toDate():(ts?new Date(ts):new Date());return d.toISOString().split('T')[0];}
+  catch{return new Date().toISOString().split('T')[0];}
+}
+function fdate(k){
+  try{return new Date(k+'T12:00:00').toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric'});}
+  catch{return k;}
+}
+async function upcld(file){
+  const fd=new FormData();
+  fd.append('file',file);
+  fd.append('upload_preset',PRE);
+  const r=await fetch(`https://api.cloudinary.com/v1_1/${CLD}/image/upload`,{method:'POST',body:fd});
+  const j=await r.json();
+  if(!j.secure_url) throw new Error('Cloudinary upload failed');
+  return j.secure_url;
+}
+
+/* ══ صفحة 1: الرئيسية ══ */
+function HomePage({nav}){
+  return(
+    <div className="page">
+      <div className="home-wrap">
+        <div className="home-logo">🛍️</div>
+        <h1 className="home-title">متجر مريم</h1>
+        <p className="home-sub">أهلاً بك في متجرنا</p>
+        <div className="hcard">
+          <button className="hbig hm" onClick={()=>nav('maryam-login')}>👩‍💼 مريم</button>
+        </div>
+        <div className="hcard">
+          <button className="hbig hb" onClick={()=>nav('buyer-login')}>🛒 مشتري</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ══ صفحة 2: دخول مريم ══ */
+function MaryamLoginPage({nav,setMIn}){
+  const [u,su]=useState('');
+  const [p,sp]=useState('');
+  const [err,se]=useState('');
+  const [busy,sb]=useState(false);
+
+  function go(e){
+    e.preventDefault(); sb(true); se('');
+    setTimeout(()=>{
+      if(u.trim()===MU && p===MP){ setMIn(true); nav('maryam-home'); }
+      else se('اسم المستخدم أو كلمة المرور خاطئة');
+      sb(false);
+    },500);
+  }
+  return(
+    <div className="page">
+      <div className="lwrap">
+        <div className="lhero"><div className="emo">👩‍💼</div><h2>دخول مريم</h2><p>خاص بصاحبة المتجر</p></div>
+        <div className="lcard">
+          <form onSubmit={go}>
+            {err&&<div className="emsg">{err}</div>}
+            <div className="fg"><label>اسم المستخدم</label><input value={u} onChange={e=>su(e.target.value)} placeholder="أدخل الاسم" required/></div>
+            <div className="fg"><label>كلمة المرور</label><input type="password" value={p} onChange={e=>sp(e.target.value)} placeholder="أدخل كلمة المرور" required/></div>
+            <button className="pbtn" type="submit" disabled={busy}>{busy?'جاري التحقق...':'دخول'}</button>
+          </form>
+          <button className="blink" onClick={()=>nav('home')}>← العودة للرئيسية</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ══ صفحة 3: دخول/تسجيل المشتري ══ */
+function BuyerLoginPage({nav,setBuyer}){
+  const [mode,sm]=useState('login');
+  const [u,su]=useState('');
+  const [p,sp]=useState('');
+  const [err,se]=useState('');
+  const [busy,sb]=useState(false);
+
+  async function doLogin(e){
+    e.preventDefault(); sb(true); se('');
+    try{
+      const s=await db.collection('buyers').where('username','==',u.trim()).get();
+      if(s.empty){se('المستخدم غير موجود');sb(false);return;}
+      const doc=s.docs[0];
+      if(doc.data().password!==p){se('كلمة المرور خاطئة');sb(false);return;}
+      setBuyer({id:doc.id,...doc.data()});
+      nav('shop');
+    }catch(err){se('حدث خطأ، حاول مجدداً');}
+    sb(false);
+  }
+
+  async function doReg(e){
+    e.preventDefault(); sb(true); se('');
+    try{
+      const s=await db.collection('buyers').where('username','==',u.trim()).get();
+      if(!s.empty){se('الاسم موجود مسبقاً');sb(false);return;}
+      const ref=await db.collection('buyers').add({
+        username:u.trim(), password:p, debt:0,
+        createdAt:FS.serverTimestamp()
+      });
+      setBuyer({id:ref.id,username:u.trim(),password:p,debt:0});
+      nav('shop');
+    }catch(err){se('حدث خطأ، حاول مجدداً');}
+    sb(false);
+  }
+
+  return(
+    <div className="page">
+      <div className="lwrap">
+        <div className="lhero">
+          <div className="emo">🛒</div>
+          <h2>{mode==='login'?'دخول المشتري':'تسجيل جديد'}</h2>
+          <p>{mode==='login'?'أدخل بياناتك':'أنشئ حساباً جديداً'}</p>
+        </div>
+        <div className="lcard">
+          <form onSubmit={mode==='login'?doLogin:doReg}>
+            {err&&<div className="emsg">{err}</div>}
+            <div className="fg"><label>اسم المستخدم</label><input value={u} onChange={e=>su(e.target.value)} placeholder="أدخل الاسم" required/></div>
+            <div className="fg"><label>كلمة المرور</label><input type="password" value={p} onChange={e=>sp(e.target.value)} placeholder="أدخل كلمة المرور" required/></div>
+            <button className="pbtn" type="submit" disabled={busy}>
+              {busy?'جاري...':(mode==='login'?'دخول':'تسجيل')}
+            </button>
+          </form>
+          <div className="trow">
+            {mode==='login'
+              ?<p>ليس لديك حساب؟ <span onClick={()=>{sm('register');se('');}}>سجّل الآن</span></p>
+              :<p>لديك حساب؟ <span onClick={()=>{sm('login');se('');}}>سجّل الدخول</span></p>
+            }
+          </div>
+          <button className="blink" onClick={()=>nav('home')}>← العودة للرئيسية</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ══ صفحة 4: رئيسية مريم ══ */
+function MaryamHomePage({nav}){
+  const [prods,setP]=useState([]);
+  const [name,sn]=useState('');
+  const [price,spr]=useState('');
+  const [imgF,sif]=useState(null);
+  const [imgPv,sipv]=useState(null);
+  const [upl,su]=useState(false);
+  const [load,sl]=useState(true);
+  const fref=useRef();
+
+  useEffect(()=>{
+    const un=db.collection('products').orderBy('createdAt','desc').onSnapshot(s=>{
+      setP(s.docs.map(d=>({id:d.id,...d.data()})));
+      sl(false);
+    });
+    return ()=>un();
+  },[]);
+
+  function pick(e){
+    const f=e.target.files[0];
+    if(!f)return;
+    sif(f);
+    sipv(URL.createObjectURL(f));
+  }
+
+  async function add(){
+    if(!name.trim()||!price) return;
+    su(true);
+    let url='';
+    if(imgF){
+      try{ url=await upcld(imgF); }
+      catch{ alert('فشل رفع الصورة - تأكد من إعدادات Cloudinary'); su(false); return; }
+    }
+    await db.collection('products').add({
+      name:name.trim(), price:parseFloat(price),
+      imageUrl:url, createdAt:FS.serverTimestamp()
+    });
+    sn(''); spr(''); sif(null); sipv(null);
+    if(fref.current) fref.current.value='';
+    su(false);
+  }
+
+  async function del(id){
+    if(!window.confirm('حذف هذا المنتج نهائياً؟')) return;
+    await db.collection('products').doc(id).delete();
+  }
+
+  return(
+    <div className="page">
+      <div className="hdr"><div className="hsp"/><h1>متجر مريم 🛍️</h1><div className="hsp"/></div>
+      <div className="scroll">
+        <div className="aform">
+          <div className="stitle">إضافة منتج جديد</div>
+          <div className="fg"><label>اسم المنتج</label><input value={name} onChange={e=>sn(e.target.value)} placeholder="مثال: تمر مجدول"/></div>
+          <div className="fg"><label>السعر (د.ب)</label>
+            <input className="ninp" type="number" inputMode="decimal" value={price} onChange={e=>spr(e.target.value)} placeholder="0.000" min="0" step="any"/>
+          </div>
+          <input type="file" accept="image/*" ref={fref} style={{display:'none'}} onChange={pick}/>
+          {imgPv&&<img src={imgPv} alt="" className="iprev"/>}
+          <button className="uzn" type="button" onClick={()=>fref.current&&fref.current.click()}>
+            📷 {imgPv?'تغيير الصورة':'إضافة صورة من الهاتف'}
+          </button>
+          <button className="abtn" type="button" onClick={add} disabled={upl||!name.trim()||!price}>
+            {upl?'⏳ جاري الرفع...':'+ إضافة المنتج'}
+          </button>
+        </div>
+        <div className="stitle">المنتجات ({prods.length})</div>
+        {load
+          ?<div className="loading">جاري التحميل...</div>
+          :prods.length===0
+            ?<div className="empty"><div className="eico">📦</div><p>لا توجد منتجات بعد</p></div>
+            :prods.map(p=>(
+              <div key={p.id} className="pitem">
+                {p.imageUrl?<img src={p.imageUrl} alt={p.name} className="pimg"/>:<div className="piph">🛍️</div>}
+                <div className="pinfo">
+                  <div className="pname">{p.name}</div>
+                  <div className="pprice">{(p.price||0).toFixed(3)} د.ب</div>
+                </div>
+                <button className="dbtn" type="button" onClick={()=>del(p.id)}>🗑️</button>
+              </div>
+            ))
+        }
+        <div style={{height:8}}/>
+      </div>
+      <div className="bnav">
+        <button className="nbt on" onClick={()=>nav('maryam-home')}><span className="ico">🏠</span>الرئيسية</button>
+        <button className="nbt" onClick={()=>nav('reports')}><span className="ico">📊</span>التقارير</button>
+        <button className="nbt" onClick={()=>nav('debts')}><span className="ico">💳</span>الديون</button>
+      </div>
+    </div>
+  );
+}
+
+/* ══ صفحة 5: التقارير ══ */
+function ReportsPage({nav,setSd}){
+  const [days,sd]=useState([]);
+  const [load,sl]=useState(true);
+
+  useEffect(()=>{
+    db.collection('payments').orderBy('paidAt','desc').get().then(snap=>{
+      const m={};
+      snap.docs.forEach(d=>{
+        const dt=d.data();
+        const k=dkey(dt.paidAt);
+        if(!m[k]) m[k]={paid:0,dp:0};
+        m[k].paid+=(dt.total||0);
+        m[k].dp+=(dt.debtPaid||0);
+      });
+      sd(Object.entries(m).map(([k,v])=>({key:k,...v})).sort((a,b)=>b.key.localeCompare(a.key)));
+      sl(false);
+    }).catch(()=>sl(false));
+  },[]);
+
+  return(
+    <div className="page">
+      <div className="hdr"><button className="hbtn" onClick={()=>nav('maryam-home')}>←</button><h1>التقارير 📊</h1><div className="hsp"/></div>
+      <div className="scroll">
+        {load?<div className="loading">جاري التحميل...</div>
+          :days.length===0?<div className="empty"><div className="eico">📅</div><p>لا توجد تقارير بعد</p></div>
+          :days.map(d=>(
+            <div key={d.key} className="rday" onClick={()=>{setSd(d.key);nav('report-detail');}}>
+              <div className="rddate">{fdate(d.key)}</div>
+              <div className="rdst">
+                <div className="rdpaid">مدفوع: {d.paid.toFixed(3)} د.ب</div>
+                <div className="rddebt">ديون: {d.dp.toFixed(3)} د.ب</div>
+              </div>
+              <div className="chev">›</div>
+            </div>
+          ))
+        }
+      </div>
+      <div className="bnav">
+        <button className="nbt" onClick={()=>nav('maryam-home')}><span className="ico">🏠</span>الرئيسية</button>
+        <button className="nbt on" onClick={()=>nav('reports')}><span className="ico">📊</span>التقارير</button>
+        <button className="nbt" onClick={()=>nav('debts')}><span className="ico">💳</span>الديون</button>
+      </div>
+    </div>
+  );
+}
+
+/* ══ صفحة 6: تفاصيل يوم ══ */
+function ReportDetailPage({nav,selDate}){
+  const [users,su]=useState([]);
+  const [load,sl]=useState(true);
+
+  useEffect(()=>{
+    if(!selDate)return;
+    db.collection('payments').get().then(snap=>{
+      const m={};
+      snap.docs.forEach(d=>{
+        const dt=d.data();
+        if(dkey(dt.paidAt)!==selDate)return;
+        const u=dt.buyerUsername||'غير معروف';
+        if(!m[u]) m[u]={tot:0,dbt:0};
+        m[u].tot+=(dt.total||0);
+        m[u].dbt+=(dt.debtPaid||0);
+      });
+      su(Object.entries(m).map(([n,v])=>({name:n,...v})));
+      sl(false);
+    }).catch(()=>sl(false));
+  },[selDate]);
+
+  return(
+    <div className="page">
+      <div className="hdr"><button className="hbtn" onClick={()=>nav('reports')}>←</button><h1>تقرير {selDate?fdate(selDate):''}</h1><div className="hsp"/></div>
+      <div className="scroll">
+        {load?<div className="loading">جاري التحميل...</div>
+          :users.length===0?<div className="empty"><div className="eico">👤</div><p>لا بيانات لهذا اليوم</p></div>
+          :users.map(u=>(
+            <div key={u.name} className="urow">
+              <div className="urname">{u.name}</div>
+              <div className="urst">
+                <div className="urtotal">مشتريات: {u.tot.toFixed(3)} د.ب</div>
+                <div className="urdebt">ديون: {u.dbt.toFixed(3)} د.ب</div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  );
+}
+
+/* ══ صفحة 7: الديون ══ */
+function DebtsPage({nav}){
+  const [buyers,sb]=useState([]);
+  const [vals,sv]=useState({});
+  const [load,sl]=useState(true);
+
+  useEffect(()=>{
+    const un=db.collection('buyers').onSnapshot(s=>{
+      sb(s.docs.map(d=>({id:d.id,...d.data()})));
+      sl(false);
+    });
+    return ()=>un();
+  },[]);
+
+  async function send(b){
+    const v=parseFloat(vals[b.id]||0);
+    if(!v||v<=0)return;
+    await db.collection('buyers').doc(b.id).update({debt:FS.increment(v)});
+    sv(x=>({...x,[b.id]:''}));
+  }
+
+  return(
+    <div className="page">
+      <div className="hdr"><button className="hbtn" onClick={()=>nav('maryam-home')}>←</button><h1>إضافة الديون 💳</h1><div className="hsp"/></div>
+      <div className="scroll">
+        {load?<div className="loading">جاري التحميل...</div>
+          :buyers.length===0?<div className="empty"><div className="eico">👤</div><p>لا يوجد مشترون</p></div>
+          :buyers.map(b=>(
+            <div key={b.id} className="drow">
+              <div className="dname">
+                <div className="duname">{b.username}</div>
+                {(b.debt||0)>0&&<div className="dcur">دين: {(b.debt||0).toFixed(3)} د.ب</div>}
+              </div>
+              <input className="dinp ninp" type="number" inputMode="decimal"
+                placeholder="0.000" min="0" step="any"
+                value={vals[b.id]||''} onChange={e=>sv(x=>({...x,[b.id]:e.target.value}))}/>
+              <button className="sbtn" type="button" onClick={()=>send(b)}>إرسال</button>
+            </div>
+          ))
+        }
+      </div>
+      <div className="bnav">
+        <button className="nbt" onClick={()=>nav('maryam-home')}><span className="ico">🏠</span>الرئيسية</button>
+        <button className="nbt" onClick={()=>nav('reports')}><span className="ico">📊</span>التقارير</button>
+        <button className="nbt on" onClick={()=>nav('debts')}><span className="ico">💳</span>الديون</button>
+      </div>
+    </div>
+  );
+}
+
+/* ══ صفحة 8: المتجر (مشتري) ══ */
+function ShopPage({nav,buyer}){
+  const [prods,sp]=useState([]);
+  const [cnts,sc]=useState({});
+  const [load,sl]=useState(true);
+
+  useEffect(()=>{
+    const un=db.collection('products').orderBy('createdAt','desc').onSnapshot(s=>{
+      sp(s.docs.map(d=>({id:d.id,...d.data()})));
+      sl(false);
+    });
+    return ()=>un();
+  },[]);
+
+  const inc=id=>sc(c=>({...c,[id]:(c[id]||0)+1}));
+  const dec=id=>sc(c=>({...c,[id]:Math.max(0,(c[id]||0)-1)}));
+  const total=prods.reduce((s,p)=>s+(cnts[p.id]||0)*(p.price||0),0);
+  const has=prods.some(p=>(cnts[p.id]||0)>0);
+
+  async function checkout(){
+    if(!has)return;
+    const items=prods.filter(p=>(cnts[p.id]||0)>0).map(p=>({
+      productId:p.id, name:p.name, price:p.price,
+      qty:cnts[p.id], imageUrl:p.imageUrl||''
+    }));
+    await db.collection('orders').add({
+      buyerId:buyer.id, buyerUsername:buyer.username,
+      items, total, paid:false, createdAt:FS.serverTimestamp()
+    });
+    sc({});
+    nav('my-orders');
+  }
+
+  return(
+    <div className="page">
+      <div className="hdr"><div className="hsp"/><h1>المتجر 🛍️</h1><button className="hbtn" onClick={()=>nav('my-orders')}>طلباتي</button></div>
+      <div className="scroll">
+        {load?<div className="loading">جاري التحميل...</div>
+          :prods.length===0?<div className="empty"><div className="eico">📦</div><p>لا توجد منتجات</p></div>
+          :prods.map(p=>(
+            <div key={p.id} className="sitem">
+              {p.imageUrl?<img src={p.imageUrl} alt={p.name} className="pimg"/>:<div className="piph">🛍️</div>}
+              <div className="pinfo">
+                <div className="pname">{p.name}</div>
+                <div className="pprice">{(p.price||0).toFixed(3)} د.ب</div>
+              </div>
+              <div className="cwrap">
+                <button className="cbtn cm" type="button" onClick={()=>dec(p.id)}>−</button>
+                <span className="cnum">{cnts[p.id]||0}</span>
+                <button className="cbtn cp" type="button" onClick={()=>inc(p.id)}>+</button>
+              </div>
+            </div>
+          ))
+        }
+        <div style={{height:8}}/>
+      </div>
+      {has&&(
+        <div className="sbar">
+          <div className="srow"><span className="slbl">المجموع الكلي</span><span className="samt">{total.toFixed(3)} د.ب</span></div>
+          <button className="ckbtn" type="button" onClick={checkout}>✓ إنهاء الشراء</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ══ صفحة 9: طلباتي ══ */
+function MyOrdersPage({nav,buyer,setSO}){
+  const [ords,so]=useState([]);
+  const [load,sl]=useState(true);
+
+  useEffect(()=>{
+    if(!buyer)return;
+    const un=db.collection('orders')
+      .where('buyerId','==',buyer.id)
+      .where('paid','==',false)
+      .orderBy('createdAt','asc')
+      .onSnapshot(s=>{
+        so(s.docs.map(d=>({id:d.id,...d.data()})));
+        sl(false);
+      });
+    return ()=>un();
+  },[buyer]);
+
+  return(
+    <div className="page">
+      <div className="hdr"><button className="hbtn" onClick={()=>nav('shop')}>🛒</button><h1>طلباتي 📋</h1><div className="hsp"/></div>
+      <div className="scroll">
+        {load?<div className="loading">جاري التحميل...</div>
+          :ords.length===0?<div className="empty"><div className="eico">🛍️</div><p>لا طلبات غير مدفوعة</p></div>
+          :ords.map((o,i)=>(
+            <div key={o.id} className="orrow" onClick={()=>{setSO(o);nav('order-detail');}}>
+              <div className="onum">عملية الشراء #{i+1}</div>
+              <div className="oamt">{(o.total||0).toFixed(3)} د.ب</div>
+              <div className="chev">›</div>
+            </div>
+          ))
+        }
+      </div>
+      <div className="bnav">
+        <button className="nbt" onClick={()=>nav('shop')}><span className="ico">🛒</span>المتجر</button>
+        <button className="nbt on" onClick={()=>nav('my-orders')}><span className="ico">📋</span>طلباتي</button>
+        <button className="nbt" onClick={()=>nav('payment')}><span className="ico">💰</span>الدفع</button>
+      </div>
+    </div>
+  );
+}
+
+/* ══ صفحة 10: تفاصيل طلب ══ */
+function OrderDetailPage({nav,selOrd}){
+  if(!selOrd) return null;
+  return(
+    <div className="page">
+      <div className="hdr"><button className="hbtn" onClick={()=>nav('my-orders')}>←</button><h1>تفاصيل الطلب</h1><div className="hsp"/></div>
+      <div className="scroll">
+        {(selOrd.items||[]).map((item,i)=>(
+          <div key={i} className="odrow">
+            {item.imageUrl
+              ?<img src={item.imageUrl} alt={item.name} style={{width:48,height:48,borderRadius:8,objectFit:'cover',flexShrink:0}}/>
+              :<div style={{width:48,height:48,borderRadius:8,background:'#f0f0f0',display:'flex',alignItems:'center',justifyContent:'center',fontSize:18,flexShrink:0}}>🛍️</div>
+            }
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{fontWeight:700,fontSize:14,marginBottom:2}}>{item.name}</div>
+              <div className="odcalc">{item.qty} × {(item.price||0).toFixed(3)} د.ب</div>
+            </div>
+            <div className="odtot">{(item.qty*(item.price||0)).toFixed(3)} د.ب</div>
+          </div>
+        ))}
+        <div className="odfoot">
+          <span style={{fontWeight:700,color:'#2d5a27',fontSize:15}}>مجموع الطلب</span>
+          <span style={{fontSize:20,fontWeight:900,color:'#2d5a27'}}>{(selOrd.total||0).toFixed(3)} د.ب</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ══ صفحة 11: الدفع ══ */
+function PaymentPage({nav,buyer}){
+  const [ords,so]=useState([]);
+  const [bd,sbd]=useState(null);
+  const [load,sl]=useState(true);
+  const [paying,sp]=useState(false);
+  const [done,sd]=useState(false);
+
+  useEffect(()=>{
+    if(!buyer)return;
+    const u1=db.collection('orders')
+      .where('buyerId','==',buyer.id)
+      .where('paid','==',false)
+      .onSnapshot(s=>so(s.docs.map(d=>({id:d.id,...d.data()}))));
+    const u2=db.collection('buyers').doc(buyer.id)
+      .onSnapshot(s=>{sbd(s.data());sl(false);});
+    return()=>{u1();u2();};
+  },[buyer]);
+
+  const ot=ords.reduce((s,o)=>s+(o.total||0),0);
+  const debt=(bd?.debt)||0;
+  const grand=ot+debt;
+
+  async function pay(){
+    if(!window.confirm('تأكيد الدفع؟'))return;
+    sp(true);
+    const batch=db.batch();
+    ords.forEach(o=>batch.update(db.collection('orders').doc(o.id),{paid:true,paidAt:FS.serverTimestamp()}));
+    batch.update(db.collection('buyers').doc(buyer.id),{debt:0});
+    const pr=db.collection('payments').doc();
+    batch.set(pr,{
+      buyerId:buyer.id, buyerUsername:buyer.username,
+      total:ot, debtPaid:debt, grandTotal:grand,
+      paidAt:FS.serverTimestamp()
+    });
+    await batch.commit();
+    sp(false); sd(true);
+  }
+
+  if(done) return(
+    <div className="page">
+      <div className="donewrap">
+        <div className="donico">✅</div>
+        <h2>تم الدفع بنجاح!</h2>
+        <p>شكراً لك على تسوياتك</p>
+        <button className="pbtn" style={{width:'100%'}} onClick={()=>{sd(false);nav('shop');}}>العودة للمتجر</button>
+      </div>
+    </div>
+  );
+
+  return(
+    <div className="page" style={{background:'#f0ede8'}}>
+      <div className="hdr"><button className="hbtn" onClick={()=>nav('my-orders')}>←</button><h1>الدفع 💰</h1><div className="hsp"/></div>
+      <div className="scroll">
+        {load?<div className="loading">جاري التحميل...</div>:<>
+          <div className="pycard">
+            <div className="pyrow"><span className="pylbl">مجموع المشتريات</span><span className="pyval">{ot.toFixed(3)} د.ب</span></div>
+            <div className="pyrow"><span className="pylbl">الديون المتراكمة</span><span className="pyval" style={{color:debt>0?'#e67e22':'#aaa'}}>{debt.toFixed(3)} د.ب</span></div>
+          </div>
+          <div className="pytbox"><span className="pytlbl">الإجمالي الكلي</span><span className="pytval">{grand.toFixed(3)} د.ب</span></div>
+          {grand===0
+            ?<div className="empty"><div className="eico">🎉</div><p>لا توجد مبالغ مستحقة</p></div>
+            :<button className="pybtn" type="button" onClick={pay} disabled={paying}>{paying?'جاري المعالجة...':'✓ تم الدفع'}</button>
+          }
+        </>}
+      </div>
+    </div>
+  );
+}
+
+/* ══ التطبيق الرئيسي ══ */
+function App(){
+  const [pg,spg]=useState('home');
+  const [mIn,smIn]=useState(false);
+  const [buyer,sb]=useState(null);
+  const [sd,ssd]=useState(null);
+  const [so,sso]=useState(null);
+  const nav=p=>spg(p);
+
+  // Hide splash, show app
+  useEffect(()=>{
+    document.getElementById('splash').style.display='none';
+    document.getElementById('root').style.display='flex';
+  },[]);
+
+  switch(pg){
+    case 'home':          return <HomePage nav={nav}/>;
+    case 'maryam-login':  return <MaryamLoginPage nav={nav} setMIn={smIn}/>;
+    case 'buyer-login':   return <BuyerLoginPage nav={nav} setBuyer={sb}/>;
+    case 'maryam-home':   return mIn?<MaryamHomePage nav={nav}/>:<MaryamLoginPage nav={nav} setMIn={smIn}/>;
+    case 'reports':       return mIn?<ReportsPage nav={nav} setSd={ssd}/>:<MaryamLoginPage nav={nav} setMIn={smIn}/>;
+    case 'report-detail': return mIn?<ReportDetailPage nav={nav} selDate={sd}/>:<MaryamLoginPage nav={nav} setMIn={smIn}/>;
+    case 'debts':         return mIn?<DebtsPage nav={nav}/>:<MaryamLoginPage nav={nav} setMIn={smIn}/>;
+    case 'shop':          return buyer?<ShopPage nav={nav} buyer={buyer}/>:<BuyerLoginPage nav={nav} setBuyer={sb}/>;
+    case 'my-orders':     return buyer?<MyOrdersPage nav={nav} buyer={buyer} setSO={sso}/>:<BuyerLoginPage nav={nav} setBuyer={sb}/>;
+    case 'order-detail':  return buyer?<OrderDetailPage nav={nav} selOrd={so}/>:<BuyerLoginPage nav={nav} setBuyer={sb}/>;
+    case 'payment':       return buyer?<PaymentPage nav={nav} buyer={buyer}/>:<BuyerLoginPage nav={nav} setBuyer={sb}/>;
+    default:              return <HomePage nav={nav}/>;
+  }
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
